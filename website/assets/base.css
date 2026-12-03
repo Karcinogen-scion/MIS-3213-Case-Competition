@@ -1,20 +1,23 @@
-/* Shared look for both pages, matching the Group 101 slide deck (charcoal, cream, orange accent). */
+/* Shared look for both pages: light theme with the Group 101 deck's orange accent. */
 :root {
-  --bg: #171b20;
-  --surface: #222932;
-  --surface-2: #2b333d;
-  --line: #3a4452;
-  --text: #f4efe6;
-  --text-2: #c3c8cf;
-  --muted: #a9b1bc;
-  --accent: #f0a73a;
-  --red: #e5484d;
-  --red-bright: #ff8a8d;
-  --focus: #f0a73a;
+  --bg: #f6f7f8;
+  --surface: #ffffff;
+  --surface-2: #eef0f2;
+  --line: #d9dde2;
+  --text: #171b20;
+  --text-2: #464c55;
+  --muted: #69707a;
+  --accent: #9a5800;          /* amber for text: readable on white */
+  --accent-fill: #f0a73a;     /* the deck's orange, for buttons and highlights */
+  --on-accent: #171b20;
+  --tint: #fdf1dc;
+  --red: #c8343b;
+  --red-bright: #8f1d23;
+  --focus: #c47a00;
   --radius: 12px;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-head: "Space Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -28,7 +31,7 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 a { color: var(--accent); }
-a:hover { color: #ffc46e; }
+a:hover { color: #6e3f00; }
 button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
@@ -37,7 +40,7 @@ button, input, select { font: inherit; color: inherit; }
   align-items: center;
   gap: 16px;
   padding: 10px 16px;
-  background: var(--bg);
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
 .brand {
@@ -59,8 +62,8 @@ button, input, select { font: inherit; color: inherit; }
   padding: 8px 12px;
   border-radius: 999px;
 }
-.site-nav a[aria-current="page"] { color: var(--bg); background: var(--accent); }
-.site-nav a:not([aria-current="page"]):hover { background: var(--surface); color: var(--text); }
+.site-nav a[aria-current="page"] { color: var(--on-accent); background: var(--accent-fill); }
+.site-nav a:not([aria-current="page"]):hover { background: var(--surface-2); color: var(--text); }
 
 .eyebrow {
   font-size: 12px;

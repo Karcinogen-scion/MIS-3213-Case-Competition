@@ -10,7 +10,7 @@ Two pages, plain files, no build step:
 ## Hosting
 
 Upload the whole `website/` folder to any web server and open `index.html`. Nothing else to install.
-The street and satellite backgrounds load from CARTO and Esri, so viewers need an internet connection.
+The light-gray and satellite backgrounds load from Esri (no API key needed), so viewers need an internet connection.
 The pages also work opened straight from disk (double-click `index.html`).
 
 Links can open the map at a spot: `map.html#ward=5` (a ward), `map.html#seg=12` (one segment), `map.html#road=Flood` (a search).
@@ -45,4 +45,4 @@ Roads with no count in those two years are shown dashed and are not ranked in th
 ## Credits
 
 Map library: [Leaflet](https://leafletjs.com) and [Leaflet.heat](https://github.com/Leaflet/Leaflet.heat) (in `vendor/`, with their licenses).
-Map tiles © OpenStreetMap contributors © CARTO; imagery © Esri.
+Map tiles and imagery © Esri (Esri, HERE, Garmin, © OpenStreetMap contributors).

@@ -2,7 +2,7 @@
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 main { padding-bottom: 32px; }
 
-.hero { padding: 48px 0 32px; background: linear-gradient(180deg, #1d232a 0%, var(--bg) 100%); }
+.hero { padding: 48px 0 32px; background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%); }
 .hero h1 {
   font-family: var(--font-head);
   font-size: clamp(32px, 6vw, 54px);
@@ -18,8 +18,8 @@ main { padding-bottom: 32px; }
   background: var(--surface); color: var(--text); font-weight: 700; text-decoration: none;
 }
 .button:hover { background: var(--surface-2); color: var(--text); }
-.button--primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
-.button--primary:hover { background: #ffbd5c; color: var(--bg); }
+.button--primary { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-accent); }
+.button--primary:hover { background: #e39a2c; color: var(--on-accent); }
 
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 8px; }
 .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
@@ -38,7 +38,7 @@ main { padding-bottom: 32px; }
 }
 .finding .q {
   display: flex; align-items: center; justify-content: center; width: 48px; height: 48px;
-  border-radius: 50%; background: #3a3222; color: var(--accent); font-weight: 800; font-size: 17px;
+  border-radius: 50%; background: var(--tint); color: var(--accent); font-weight: 800; font-size: 17px;
 }
 .finding h3 { margin: 2px 0 6px; font-size: 19px; line-height: 1.3; }
 .finding p { margin: 0 0 6px; color: var(--text-2); }
@@ -47,8 +47,8 @@ main { padding-bottom: 32px; }
 
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .data-table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 560px; }
-.data-table th, .data-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #2f3742; vertical-align: top; }
-.data-table thead th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; background: #1d232a; }
+.data-table th, .data-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #e7e9ec; vertical-align: top; }
+.data-table thead th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; background: var(--surface-2); }
 .data-table thead th small { text-transform: none; letter-spacing: 0; font-weight: 500; }
 .data-table tbody tr:last-child td { border-bottom: 0; }
 .data-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -57,8 +57,8 @@ main { padding-bottom: 32px; }
 .data-table .ward-cell { font-weight: 800; color: var(--accent); white-space: nowrap; }
 .data-table .ward-cell a { color: var(--accent); }
 .data-table .tie { display: block; font-size: 12px; color: var(--muted); font-weight: 500; }
-.data-table tr.highlight td { background: #3a2124; }
-.down { color: #ffb3b5; font-weight: 700; }
+.data-table tr.highlight td { background: #fbe7e8; }
+.down { color: #b3262b; font-weight: 700; }
 .note { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
 .table-title { font-size: 18px; margin: 32px 0 10px; }
 
@@ -73,7 +73,7 @@ main { padding-bottom: 32px; }
 .callout span.sub { color: var(--text-2); font-size: 14px; }
 .takeaway {
   margin: 24px 0 0; padding: 16px 18px; border-radius: var(--radius);
-  background: #2f2a1d; border: 1px solid #5c4a22; color: #f6e2bd; max-width: none !important;
+  background: #fdf3e1; border: 1px solid #e8cf9e; color: #5b3d00; max-width: none !important;
 }
 
 .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }

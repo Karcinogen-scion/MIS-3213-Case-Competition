@@ -6,19 +6,19 @@
   var SEGS = D.segments;
   var COUNT_YEARS = D.summary.count_years;
 
-  // ---------- colors (validated for a dark map; brighter = more) ----------
+  // ---------- colors (validated for a light map; darker = more) ----------
   var VC_BANDS = [
-    { max: 0.5, color: '#3b6fae', label: 'Under 0.50 · light' },
-    { max: 0.75, color: '#4f95e6', label: '0.50–0.75 · moderate' },
-    { max: 1.0, color: '#93c3ff', label: '0.75–1.00 · near capacity' },
-    { max: Infinity, color: '#e3f0ff', label: 'Over 1.00 · over capacity' }
+    { max: 0.5, color: '#6da7ec', label: 'Under 0.50 · light' },
+    { max: 0.75, color: '#2a78d6', label: '0.50–0.75 · moderate' },
+    { max: 1.0, color: '#1c5cab', label: '0.75–1.00 · near capacity' },
+    { max: Infinity, color: '#0d366b', label: 'Over 1.00 · over capacity' }
   ];
-  var COLL_COLORS = ['#8a4316', '#c9621f', '#f39a4c', '#ffd6ad'];
+  var COLL_COLORS = ['#ec8a4f', '#d0581a', '#9a3d0d', '#5e2408'];
   var COLL_BREAKS = { rule: [50, 150, 300], recent: [10, 30, 60] };
-  var PRIORITY = { first: '#ff8a8d', top3: '#e5484d', other: '#59616c' };
-  var NO_DATA = '#8b949e';
-  var CASING = '#0b0d10';
-  var HEAT_GRADIENT = { 0.2: '#7a2e0e', 0.4: '#c2410c', 0.6: '#f97316', 0.8: '#fdba74', 1.0: '#fff3e0' };
+  var PRIORITY = { first: '#8f1d23', top3: '#e57373', other: '#a3a8ae' };
+  var NO_DATA = '#8a9099';
+  var CASING = '#ffffff';
+  var HEAT_GRADIENT = { 0.2: '#fdd2b0', 0.4: '#f59e5b', 0.6: '#e0631f', 0.8: '#a8430f', 1.0: '#5e2408' };
 
   var VIEW_NAMES = { rule: 'City rule', recent: 'Recent' };
   var VIEW_LONG = {
@@ -101,17 +101,20 @@
   var map = L.map('map', { zoomControl: false, preferCanvas: false, attributionControl: true, zoomSnap: 0.25, zoomDelta: 0.5 })
     .setView([35.225, -97.42], 12);
   L.control.zoom({ position: 'topright' }).addTo(map);
-  var darkTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    maxZoom: 19, subdomains: 'abcd',
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-  }).addTo(map);
+  // Esri basemaps need no API key, so they also work when the page is opened straight from disk
+  var ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+  var ESRI_CREDIT = 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors';
+  var baseTiles = L.layerGroup([
+    L.tileLayer(ESRI + 'Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, maxNativeZoom: 16, attribution: ESRI_CREDIT }),
+    L.tileLayer(ESRI + 'Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, maxNativeZoom: 16, opacity: 0.9 })
+  ]).addTo(map);
   var satTiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
     maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics'
   });
 
   // ward boundaries and labels
   var wardLayer = L.geoJSON(D.wards, {
-    style: function () { return { color: '#c9ced6', weight: 1.5, dashArray: '5 5', fillColor: '#ffffff', fillOpacity: 0.03 }; },
+    style: function () { return { color: '#5b6470', weight: 1.5, dashArray: '5 5', fillColor: '#5b6470', fillOpacity: 0.03 }; },
     interactive: false
   }).addTo(map);
   var wardBounds = {};
@@ -143,7 +146,7 @@
   var segGroup = L.layerGroup().addTo(map);
   var isTouch = window.matchMedia('(hover: none)').matches;
   SEGS.forEach(function (s) {
-    var casing = L.polyline(s.path, { color: CASING, weight: 9, opacity: 0.9, lineCap: 'round', interactive: false });
+    var casing = L.polyline(s.path, { color: CASING, weight: 9, opacity: 0.95, lineCap: 'round', interactive: false });
     var line = L.polyline(s.path, { color: '#888', weight: 5, opacity: 1, lineCap: 'round', interactive: false });
     var hit = L.polyline(s.path, { color: '#000', weight: isTouch ? 26 : 16, opacity: 0, interactive: true });
     hit.on('click', function () { select(s.id, { zoom: false, openDetails: true }); });
@@ -155,7 +158,7 @@
     segGroup.addLayer(casing); segGroup.addLayer(line); segGroup.addLayer(hit);
     segLayers[s.id] = { casing: casing, line: line, hit: hit };
   });
-  var highlight = L.polyline([], { color: '#ffffff', weight: 13, opacity: 0.55, lineCap: 'round', interactive: false });
+  var highlight = L.polyline([], { color: '#f0a73a', weight: 15, opacity: 0.75, lineCap: 'round', interactive: false });
 
   function tooltipHtml(s) {
     var d = v(s);
@@ -181,13 +184,13 @@
   }
 
   function updateLayers() {
-    if (state.satellite) { if (map.hasLayer(darkTiles)) map.removeLayer(darkTiles); satTiles.addTo(map); }
-    else { if (map.hasLayer(satTiles)) map.removeLayer(satTiles); darkTiles.addTo(map); }
+    if (state.satellite) { if (map.hasLayer(baseTiles)) map.removeLayer(baseTiles); satTiles.addTo(map); }
+    else { if (map.hasLayer(satTiles)) map.removeLayer(satTiles); baseTiles.addTo(map); }
     if (state.wardLines) { wardLayer.addTo(map); wardLabels.addTo(map); }
     else { map.removeLayer(wardLayer); map.removeLayer(wardLabels); }
     if (heatLayer) { map.removeLayer(heatLayer); heatLayer = null; }
     if (state.heat) {
-      heatLayer = L.heatLayer(heatPoints(), { radius: 9, blur: 11, minOpacity: 0.35, maxZoom: 15, gradient: HEAT_GRADIENT });
+      heatLayer = L.heatLayer(heatPoints(), { radius: 9, blur: 11, minOpacity: 0.4, maxZoom: 15, gradient: HEAT_GRADIENT });
       heatLayer.addTo(map);
       segGroup.eachLayer(function (l) { if (l.bringToFront) l.bringToFront(); });
     }
@@ -197,8 +200,8 @@
   function styleWards() {
     wardLayer.setStyle(function (f) {
       var active = state.ward === f.properties.ward;
-      return active ? { color: '#f0a73a', weight: 3, dashArray: null, fillColor: '#f0a73a', fillOpacity: 0.06 }
-        : { color: '#c9ced6', weight: 1.5, dashArray: '5 5', fillColor: '#ffffff', fillOpacity: 0.03 };
+      return active ? { color: '#c47a00', weight: 3, dashArray: null, fillColor: '#f0a73a', fillOpacity: 0.08 }
+        : { color: '#5b6470', weight: 1.5, dashArray: '5 5', fillColor: '#5b6470', fillOpacity: 0.03 };
     });
     document.querySelectorAll('.ward-label').forEach(function (n) {
       n.classList.toggle('is-active', Number(n.getAttribute('data-ward')) === state.ward);
@@ -415,7 +418,7 @@
       var y = H - padB - hgt;
       var color = val === null ? 'none' : (opts.colorFor ? opts.colorFor(i, val) : '#4f95e6');
       if (val === null) {
-        svg += '<rect x="' + x + '" y="' + (H - padB - 2) + '" width="' + bw + '" height="2" fill="#4a525c"/>';
+        svg += '<rect x="' + x + '" y="' + (H - padB - 2) + '" width="' + bw + '" height="2" fill="#c9cdd2"/>';
         svg += '<text x="' + (x + bw / 2) + '" y="' + (H - padB - 8) + '" text-anchor="middle">none</text>';
       } else {
         svg += '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + Math.max(hgt, 1) + '" rx="3" fill="' + color + '"/>';
@@ -482,16 +485,16 @@
     var maxCount = Math.max.apply(null, COUNT_YEARS.map(function (y) { return s.counts[y] || 0; }));
     var chart = el('div', { html: barChart(COUNT_YEARS.map(function (y) { return s.counts[y]; }), COUNT_YEARS, {
       aria: 'Traffic count by year', fmt: function (x) { return x >= 10000 ? Math.round(x / 1000) + 'k' : (x / 1000).toFixed(1) + 'k'; },
-      colorFor: function (i, val) { return val === maxCount ? '#f0a73a' : (i >= 3 ? '#93c3ff' : '#4f95e6'); }
+      colorFor: function (i, val) { return val === maxCount ? '#f0a73a' : (i >= 3 ? '#1c5cab' : '#9ec5f4'); }
     }) });
     pane.appendChild(chart);
-    pane.appendChild(el('p', { 'class': 'chart-note', text: 'Orange = the highest count (what the City rule uses). Light blue = FY25–26 (what the Recent view uses).' }));
+    pane.appendChild(el('p', { 'class': 'chart-note', text: 'Orange = the highest count (what the City rule uses). Dark blue = FY25–26 (what the Recent view uses).' }));
 
     pane.appendChild(el('h3', { text: 'Crashes per year' }));
     var years = Object.keys(s.crashes_by_year);
     pane.appendChild(el('div', { html: barChart(years.map(function (y) { return s.crashes_by_year[y]; }),
       years.map(function (y) { return "'" + y.slice(2) + (y === '2026' ? '*' : ''); }), {
-        aria: 'Crashes per year', fmt: function (x) { return String(x); }, colorFor: function () { return '#f39a4c'; }
+        aria: 'Crashes per year', fmt: function (x) { return String(x); }, colorFor: function () { return '#d0581a'; }
       }) }));
     pane.appendChild(el('p', { 'class': 'chart-note', text: '*2026 runs through August only.' }));
   }
