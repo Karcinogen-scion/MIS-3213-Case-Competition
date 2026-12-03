@@ -334,9 +334,11 @@
       pane.appendChild(el('h3', { text: 'Each ward\'s #1 priority' }));
       var ul = el('ul', { 'class': 'list' });
       for (var k = 1; k <= 8; k++) {
-        var first = SEGS.filter(function (s) { return wardRank(s, k, 'comb') === 1; })[0];
-        if (first) ul.appendChild(row(first, 1, 'comb', 'Ward ' + k + ' · citywide #' + fmt(v(first).comb_rank)));
-        else ul.appendChild(el('li', { 'class': 'empty', text: 'Ward ' + k + ': no ranked road in this view' }));
+        var firsts = SEGS.filter(function (s) { return wardRank(s, k, 'comb') === 1; });
+        firsts.forEach(function (first) {
+          ul.appendChild(row(first, 1, 'comb', 'Ward ' + k + (firsts.length > 1 ? ' (tied)' : '') + ' · citywide #' + fmt(v(first).comb_rank)));
+        });
+        if (!firsts.length) ul.appendChild(el('li', { 'class': 'empty', text: 'Ward ' + k + ': no ranked road in this view' }));
       }
       pane.appendChild(ul);
       return;
@@ -546,6 +548,8 @@
     var h = decodeURIComponent(location.hash.slice(1));
     var m = /^ward=(\d)$/.exec(h);
     if (m) { showTab('wards'); pickWard(Number(m[1])); return; }
+    m = /^seg=(\d+)$/.exec(h);
+    if (m && SEGS[Number(m[1])]) { select(Number(m[1]), { zoom: true, openDetails: true }); return; }
     m = /^road=(.+)$/.exec(h);
     if (m) { showTab('search'); searchInput.value = m[1]; renderSearch(); setSheet('half'); }
   }

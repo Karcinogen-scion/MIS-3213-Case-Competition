@@ -1,0 +1,48 @@
+# Norman Road Priorities: website for the judges
+
+Two pages, plain files, no build step:
+
+| File | What it is |
+|---|---|
+| `index.html` | Overview: key numbers, each person's finding (Q1–Q5), each ward's #1 priority, and the City rule vs. recent-data comparison |
+| `map.html` | Interactive map: congestion, crashes or ward priority; City rule or Recent counts; ward picker, road search, top-20 lists, year-by-year details |
+
+## Hosting
+
+Upload the whole `website/` folder to any web server and open `index.html`. Nothing else to install.
+The street and satellite backgrounds load from CARTO and Esri, so viewers need an internet connection.
+The pages also work opened straight from disk (double-click `index.html`).
+
+Links can open the map at a spot: `map.html#ward=5` (a ward), `map.html#seg=12` (one segment), `map.html#road=Flood` (a search).
+
+## QR code on the title slide
+
+The deck's QR code points to a placeholder address. Once the site has its real address, run from the repository folder:
+
+```bash
+pip install segno
+python3 website/tools/make_qr.py https://YOUR-ADDRESS/ --deck MIS3213_FS26_Group101.pptx
+```
+
+That rewrites `website/assets/qr-code.png` and swaps the picture on slide 1 of the deck.
+
+## Updating the data
+
+`data/site-data.js` is generated; do not edit it by hand. It comes from the group's master notebook
+(`tools/source/UpdatedData_Q1-5_Group101.ipynb`, the one behind `Norman_Priority_Rankings.xlsx` and the slides) run on the raw
+files in the repository folder, with the group's checked lane counts (`tools/source/lanes_lookup.csv`):
+
+```bash
+python3 website/tools/build_data.py
+```
+
+Needs Python with pandas, geopandas, openpyxl, matplotlib and seaborn. The overview page computes its numbers from this file, so
+it updates on its own.
+
+The **Recent** view uses the FY25 and FY26 counts and the crashes since July 1, 2024, ranked with the group's own ranking function.
+Roads with no count in those two years are shown dashed and are not ranked in that view.
+
+## Credits
+
+Map library: [Leaflet](https://leafletjs.com) and [Leaflet.heat](https://github.com/Leaflet/Leaflet.heat) (in `vendor/`, with their licenses).
+Map tiles © OpenStreetMap contributors © CARTO; imagery © Esri.
