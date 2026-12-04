@@ -4,7 +4,7 @@ Runs the analysis cells of the group's notebook (tools/source/UpdatedData_Q1-5_G
 that produced Norman_Priority_Rankings.xlsx and the slide numbers) on the raw files in the repository folder,
 with the group's checked lane counts (tools/source/lanes_lookup.csv). Then it adds what the website needs:
 
-  * the "Recent" view next to the City's rule: FY25-FY26 traffic counts and crashes since July 2024,
+  * the "Recent" view next to the Highest view: FY25-FY26 traffic counts and crashes since July 2024,
     ranked with the group's own ranking function and the same rules as its single-year lists,
   * each segment's traffic count for every count year and its crashes per year,
   * citywide and in-ward rankings for both views,
@@ -124,7 +124,7 @@ def main():
     rule, recent = ranked(base, False), ranked(recent_table, True)
     ward_rule, ward_recent = ward_ranks(base, False), ward_ranks(recent_table, True)
 
-    # check: the City-rule view reproduces the group's citywide ranking
+    # check: the Highest view reproduces the group's citywide ranking
     assert (rule['combined_rank'] == s['city'].set_index('segment')['combined_rank']).all()
 
     def view(r, wr, name):

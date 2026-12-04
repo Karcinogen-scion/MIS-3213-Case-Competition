@@ -4,16 +4,16 @@ Two pages, plain files, no build step:
 
 | File | What it is |
 |---|---|
-| `index.html` | Overview: key numbers, each person's finding (Q1–Q5), each ward's #1 priority, and the City rule vs. recent-data comparison |
-| `map.html` | Interactive map: congestion, crashes or ward priority; City rule or Recent counts; ward picker, road search, top-20 lists, year-by-year details |
+| `overview.html` | Overview: key numbers, each person's finding (Q1–Q5), each ward's #1 priority, and the Highest vs. recent-data comparison |
+| `index.html` | Interactive map (the home page): congestion, crashes or ward priority; Highest or Recent counts; ward picker, road search, top-20 lists, year-by-year details |
 
 ## Hosting
 
-Upload the whole `website/` folder to any web server and open `index.html`. Nothing else to install.
+Upload the whole `website/` folder to any web server and open `index.html` (the map). Nothing else to install.
 The light-gray and satellite backgrounds load from Esri (no API key needed), so viewers need an internet connection.
 The pages also work opened straight from disk (double-click `index.html`).
 
-Links can open the map at a spot: `map.html#ward=5` (a ward), `map.html#seg=12` (one segment), `map.html#road=Flood` (a search).
+Links can open the map at a spot: `index.html#ward=5` (a ward), `index.html#seg=12` (one segment), `index.html#road=Flood` (a search).
 
 ## QR code on the title slide
 

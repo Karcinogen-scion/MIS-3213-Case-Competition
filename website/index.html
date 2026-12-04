@@ -3,172 +3,71 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Norman Road Priorities · Group 101</title>
-  <meta name="description" content="Where Norman's roads need help first: Group 101's ranked road segments by congestion and crashes, for every City Council ward.">
+  <title>Interactive Map · Norman Road Priorities</title>
+  <meta name="description" content="Explore Norman's road segments by congestion, collisions and ward priority, using each road's highest count or recent counts.">
   <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="assets/base.css">
-  <link rel="stylesheet" href="assets/overview.css">
+  <link rel="stylesheet" href="assets/map.css">
 </head>
-<body>
+<body class="map-page">
   <header class="site-header">
     <a class="brand" href="index.html">Norman Road <span>Priorities</span></a>
     <nav class="site-nav" aria-label="Pages">
-      <a href="index.html" aria-current="page">Overview</a>
-      <a href="map.html">Map</a>
+      <a href="overview.html">Overview</a>
+      <a href="index.html" aria-current="page">Map</a>
     </nav>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="wrap">
-        <p class="eyebrow">MIS 3213 Data Analytics Case Competition · Group 101</p>
-        <h1>Where Norman's roads need help first</h1>
-        <p class="lede">We ranked Norman's main roads, one mile at a time, by how full they are and how many crashes happen on them, then ranked them again inside each City Council ward so every ward has its own list for the next bond program.</p>
-        <div class="cta">
-          <a class="button button--primary" href="map.html">Open the interactive map</a>
-          <a class="button" href="#findings">Read the findings</a>
-        </div>
+  <div class="toolbar" role="toolbar" aria-label="Map controls">
+    <div class="segmented" role="group" aria-label="Which traffic counts to use">
+      <button type="button" data-view="rule" aria-pressed="true">Highest <small>any year</small></button>
+      <button type="button" data-view="recent" aria-pressed="false">Recent <small>FY25–26</small></button>
+    </div>
+    <div class="segmented segmented--small" role="group" aria-label="Color roads by">
+      <button type="button" data-color="vc" aria-pressed="true">Congestion</button>
+      <button type="button" data-color="coll" aria-pressed="false">Crashes</button>
+      <button type="button" data-color="priority" aria-pressed="false">Ward priority</button>
+    </div>
+    <div class="toggles">
+      <button type="button" class="chip" data-toggle="heat" aria-pressed="false">Crash heat map</button>
+      <button type="button" class="chip" data-toggle="wards" aria-pressed="true">Ward lines</button>
+      <button type="button" class="chip" data-toggle="satellite" aria-pressed="false">Satellite</button>
+    </div>
+  </div>
+
+  <main class="map-layout">
+    <div id="map" role="application" aria-label="Map of Norman road segments"></div>
+
+    <section class="legend" id="legend" aria-label="Legend"></section>
+
+    <aside class="panel" id="panel" data-state="peek" aria-label="Lists and details">
+      <button type="button" class="panel-handle" id="panel-handle" aria-label="Expand or collapse the panel">
+        <span aria-hidden="true"></span>
+      </button>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tab-wards" aria-controls="pane-wards" aria-selected="true">Wards</button>
+        <button type="button" role="tab" id="tab-top" aria-controls="pane-top" aria-selected="false">Top 20</button>
+        <button type="button" role="tab" id="tab-search" aria-controls="pane-search" aria-selected="false">Search</button>
+        <button type="button" role="tab" id="tab-details" aria-controls="pane-details" aria-selected="false">Details</button>
       </div>
-    </section>
-
-    <section class="wrap stats" aria-label="The data at a glance">
-      <div class="stat"><b data-stat="crash_records">–</b><span>crash reports, Jan 2016 – Aug 2026</span></div>
-      <div class="stat"><b data-stat="crashes_placed">–</b><span>crashes placed on a road segment</span></div>
-      <div class="stat"><b data-stat="count_records">–</b><span>traffic counts from five count years (FY19–FY26)</span></div>
-      <div class="stat"><b data-stat="segments">–</b><span>one-mile road segments across 8 wards</span></div>
-    </section>
-
-    <section class="wrap section" id="findings">
-      <p class="eyebrow">Five questions</p>
-      <h2>What we found</h2>
-      <p class="section-lede">The City asked five questions. Each of us answered one. The lists all come from the same cleaned data.</p>
-      <ol class="findings">
-        <li class="finding">
-          <span class="q">Q2</span>
-          <div>
-            <h3>Volume: busy is not the same as congested</h3>
-            <p><b data-fact="busiest_name">–</b> carries the most traffic, <b data-fact="busiest_volume">–</b> vehicles a day. But it is not the fullest road: <b data-fact="fullest_name">–</b> has the highest volume-to-capacity ratio (<b data-fact="fullest_vc">–</b>).</p>
-            <p class="who">Laniyah Maston</p>
-          </div>
-        </li>
-        <li class="finding">
-          <span class="q">Q3</span>
-          <div>
-            <h3>Collisions: Main St has the most crashes</h3>
-            <p><b data-fact="crashiest_name">–</b> has the most crashes (<b data-fact="crashiest_count">–</b> since 2016). Main St, Robinson St and 12th Ave hold many of the top 20, and distracted driving causes 22% of crashes on the top-20 roads.</p>
-            <p class="who">Julia Marsh</p>
-          </div>
-        </li>
-        <li class="finding">
-          <span class="q">Q1</span>
-          <div>
-            <h3>Combined: 12th Ave NE and Robinson St lead</h3>
-            <p>Adding each road's congestion rank to its crash rank puts <b data-fact="comb1_name">–</b> first and <b data-fact="comb2_name">–</b> second. Crashes fall off quickly down the list, and the top five are all roads with four or more lanes.</p>
-            <p class="who">Isabella Phan</p>
-          </div>
-        </li>
-        <li class="finding">
-          <span class="q">Q4</span>
-          <div>
-            <h3>Every year: Flood Ave keeps coming back</h3>
-            <p>Flood Ave between Robinson St and Rock Creek Rd is in the combined top 20 in all five count years. 12th Ave NE (Lindsey – Main) and 24th Ave NW (Main – Robinson) make it in four.</p>
-            <p class="who">Sam Hall</p>
-          </div>
-        </li>
-        <li class="finding">
-          <span class="q">Q5</span>
-          <div>
-            <h3>By ward: every ward gets its own #1</h3>
-            <p>Ranking inside each ward gives all 8 wards a top project. A single citywide top 20 would not: <span data-fact="ward_gap">–</span></p>
-            <p class="who">Karsen Jefferson</p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <section class="wrap section" id="wards">
-      <p class="eyebrow">For the bond program</p>
-      <h2>Each ward's #1 priority</h2>
-      <p class="section-lede">Ranked inside each ward by congestion rank + crash rank (the City's combined method). Roads on a ward boundary count for both wards, so one project can lead two wards.</p>
-      <div class="table-wrap">
-        <table class="data-table" id="ward-table">
-          <thead>
-            <tr><th scope="col">Ward</th><th scope="col">#1 priority segment</th><th scope="col" class="num">V/C</th><th scope="col" class="num">Crashes</th><th scope="col" class="num">Citywide rank</th></tr>
-          </thead>
-          <tbody></tbody>
-        </table>
+      <div class="panes">
+        <section class="pane" id="pane-wards" role="tabpanel" aria-labelledby="tab-wards"></section>
+        <section class="pane" id="pane-top" role="tabpanel" aria-labelledby="tab-top" hidden></section>
+        <section class="pane" id="pane-search" role="tabpanel" aria-labelledby="tab-search" hidden>
+          <label class="search-label" for="search-input">Find a road</label>
+          <input id="search-input" type="search" placeholder="e.g. Robinson, Flood, 12th Ave" autocomplete="off">
+          <ul class="list" id="search-results"></ul>
+        </section>
+        <section class="pane" id="pane-details" role="tabpanel" aria-labelledby="tab-details" hidden></section>
       </div>
-      <p class="note">Tap a ward to open it on the map with its full ranked list.</p>
-    </section>
-
-    <section class="wrap section" id="recent">
-      <p class="eyebrow">A closer look at the City's rule</p>
-      <h2>"Highest count ever" vs. what the roads carry today</h2>
-      <div class="two-col">
-        <div>
-          <p>The City asked us to use each road's <b>highest traffic count from any year</b>. That is a fair, simple rule, but the counts come from five different years, FY19 to FY26, and some roads have changed a lot since their busiest count.</p>
-          <p>So the map has a second view, <b>Recent</b>, that uses only the FY25 and FY26 counts and the crashes since July 2024. Comparing the two shows where the City rule may point at yesterday's problem.</p>
-        </div>
-        <ul class="callouts">
-          <li class="callout" id="callout-flood"></li>
-          <li class="callout" id="callout-robinson"></li>
-          <li class="callout" id="callout-thin"></li>
-        </ul>
-      </div>
-
-      <h3 class="table-title">Busy roads whose traffic dropped the most since their highest count</h3>
-      <div class="table-wrap">
-        <table class="data-table" id="change-table">
-          <thead>
-            <tr><th scope="col">Segment</th><th scope="col" class="num">Highest count</th><th scope="col" class="num">Recent count</th><th scope="col" class="num">Change</th><th scope="col" class="num">Combined rank<br><small>City rule → Recent</small></th></tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <p class="note">Roads with a highest count of 8,000+ vehicles a day. Recent count = the higher of the FY25 and FY26 counts. A rank of "—" means the road cannot be ranked in that view.</p>
-
-      <h3 class="table-title">Busy roads with no count in the last two years</h3>
-      <div class="table-wrap">
-        <table class="data-table" id="stale-table">
-          <thead>
-            <tr><th scope="col">Segment</th><th scope="col" class="num">Last counted</th><th scope="col" class="num">Count</th><th scope="col" class="num">City-rule rank</th></tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <p class="takeaway">What this means: the ranked lists are a starting point. Before funding a project, the City should check that the road's count is recent, and recount the roads above, starting with Robinson St.</p>
-    </section>
-
-    <section class="wrap section" id="method">
-      <p class="eyebrow">How we did it</p>
-      <h2>From raw files to ranked roads</h2>
-      <ol class="steps">
-        <li><b>Clean.</b> Combine the five ACOG count files and read each count from its text ("EB 2,913vpd / WB 2,651vpd"), keeping each road's highest count (the City's rule).</li>
-        <li><b>Segment.</b> Cut the main roads into one-mile pieces between neighboring section-line roads: arterials and section-line roads only, no freeways.</li>
-        <li><b>V/C.</b> Divide daily traffic by the road's daily capacity from the ACOG table for its number of lanes. Above 1.0 means over capacity.</li>
-        <li><b>Crashes.</b> Place each crash on the road it happened on, moved the stated distance from its intersection, and count crashes per segment.</li>
-        <li><b>Rank.</b> Add each segment's V/C rank and crash rank; the lowest total is #1. Rank citywide, then again inside each ward.</li>
-      </ol>
-      <details class="limits">
-        <summary>Limits to keep in mind</summary>
-        <ul>
-          <li>Lane counts come from aerial maps and drive the V/C ratio; the City should confirm them for any road it plans to fund.</li>
-          <li>Crash counts are totals, not rates. Busy roads have more crashes partly because more cars drive on them.</li>
-          <li>Crashes on roads without a traffic count are left out, as the City asked.</li>
-          <li>On the map, each segment's line is traced from the locations of its crashes, so it follows the real road. Roads with few crashes are drawn as straight lines.</li>
-        </ul>
-      </details>
-    </section>
+    </aside>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <p><b>Group 101</b> · Isabella Phan, Laniyah Maston, Julia Marsh, Sam Hall, Karsen Jefferson</p>
-      <p>Data: City of Norman crash reports (2016 – Aug 2026), ACOG traffic counts (FY19–FY26), ACOG capacity guidelines, City Council ward map. Analysis in Python; the site and map were built with help from an AI assistant.</p>
-    </div>
-  </footer>
-
+  <noscript><p class="noscript">This map needs JavaScript turned on.</p></noscript>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/leaflet-heat/leaflet-heat.js"></script>
   <script src="data/site-data.js"></script>
-  <script src="assets/overview.js"></script>
+  <script src="assets/map.js"></script>
 </body>
 </html>

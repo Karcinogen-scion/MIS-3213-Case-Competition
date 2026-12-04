@@ -10,7 +10,7 @@
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function maxBy(list, f) { return list.reduce(function (a, b) { return f(b) > f(a) ? b : a; }); }
   function setText(sel, text) { document.querySelectorAll(sel).forEach(function (n) { n.textContent = text; }); }
-  function mapLink(s, label) { return '<a href="map.html#seg=' + s.id + '">' + esc(label || s.name) + '</a>'; }
+  function mapLink(s, label) { return '<a href="index.html#seg=' + s.id + '">' + esc(label || s.name) + '</a>'; }
   function wardRank(s, view, w) { var r = s[view].ward_ranks[w]; return r ? r.comb : null; }
   function lastCounted(s) { var ys = D.summary.count_years.filter(function (y) { return s.counts[y] !== null; }); return ys[ys.length - 1]; }
 
@@ -55,7 +55,7 @@
     var firsts = S.filter(function (s) { return wardRank(s, 'rule', k) === 1; });
     firsts.forEach(function (s, i) {
       var tr = document.createElement('tr');
-      tr.innerHTML = '<td class="ward-cell">' + (i === 0 ? '<a href="map.html#ward=' + k + '">Ward ' + k + '</a>' +
+      tr.innerHTML = '<td class="ward-cell">' + (i === 0 ? '<a href="index.html#ward=' + k + '">Ward ' + k + '</a>' +
         (firsts.length > 1 ? '<span class="tie">tied for #1</span>' : '') : '') + '</td>' +
         '<td>' + mapLink(s) + '</td><td class="num">' + vc(s.rule.vc) + '</td><td class="num">' + fmt(s.rule.collisions) +
         '</td><td class="num">#' + s.rule.comb_rank + '</td>';
@@ -63,19 +63,19 @@
     });
   }
 
-  // ---------- City rule vs recent ----------
+  // ---------- Highest vs recent ----------
   function rankText(s, view) { return s[view].comb_rank ? '#' + s[view].comb_rank : '—'; }
   var dropped = S.filter(function (s) { return s.rule.volume && s.recent.volume; })
     .map(function (s) { return { s: s, change: s.recent.volume / s.rule.volume - 1 }; })
     .sort(function (a, b) { return a.change - b.change; });
 
-  // callout 1: the biggest drop among roads the City rule ranks highly
+  // callout 1: the biggest drop among roads the Highest view ranks highly
   var floodCase = dropped.filter(function (d) { return d.s.rule.comb_rank && d.s.rule.comb_rank <= 20 && d.change < -0.25; })[0] || dropped[0];
   var fs = floodCase.s;
   document.getElementById('callout-flood').innerHTML =
     '<span class="big">' + vc(fs.rule.vc) + '<span class="arrow">→</span>' + vc(fs.recent.vc) + '</span>' +
     '<strong>' + esc(fs.name) + '</strong>' +
-    '<span class="sub">Its V/C under the City rule comes from its ' + fmt(fs.rule.volume) + '-vehicle count. The latest count is ' +
+    '<span class="sub">Its V/C in the Highest view comes from its ' + fmt(fs.rule.volume) + '-vehicle count. The latest count is ' +
     fmt(fs.recent.volume) + ' (' + Math.round(-floodCase.change * 100) + '% lower). It drops from ' + rankText(fs, 'rule') +
     ' to ' + rankText(fs, 'recent') + ' in the combined ranking.</span>';
 

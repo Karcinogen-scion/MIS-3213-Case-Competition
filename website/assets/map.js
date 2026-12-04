@@ -20,9 +20,9 @@
   var CASING = '#ffffff';
   var HEAT_GRADIENT = { 0.2: '#fdd2b0', 0.4: '#f59e5b', 0.6: '#e0631f', 0.8: '#a8430f', 1.0: '#5e2408' };
 
-  var VIEW_NAMES = { rule: 'City rule', recent: 'Recent' };
+  var VIEW_NAMES = { rule: 'Highest', recent: 'Recent' };
   var VIEW_LONG = {
-    rule: 'City rule: each road\'s highest count in any year (FY19–FY26) and all crashes, Jan 2016 – Aug 2026.',
+    rule: 'Highest: each road\'s highest count in any year (FY19–FY26) and all crashes, Jan 2016 – Aug 2026.',
     recent: 'Recent: counts from FY25–FY26 only and crashes since July 2024. Roads with no count in those years are shown dashed and are not ranked.'
   };
   var METRICS = { comb: 'Combined', vc: 'V/C', coll: 'Crashes' };
@@ -452,16 +452,16 @@
     var counted = COUNT_YEARS.filter(function (y) { return s.counts[y] !== null; });
     var flags = [];
     if (s.recent.volume === null) flags.push('No traffic count in FY25 or FY26: its most recent count is from ' + counted[counted.length - 1] +
-      '. The Recent view cannot rank it, and the City-rule number may not reflect today.');
+      '. The Recent view cannot rank it, and the Highest number may not reflect today.');
     if (counted.length === 1) flags.push('Counted in only one year (' + counted[0] + ').');
     if (s.rule.volume && s.recent.volume && s.recent.volume < 0.85 * s.rule.volume)
-      flags.push('Recent traffic is ' + Math.round(100 * (1 - s.recent.volume / s.rule.volume)) + '% below its highest count, so the City rule overstates it today.');
+      flags.push('Recent traffic is ' + Math.round(100 * (1 - s.recent.volume / s.rule.volume)) + '% below its highest count, so the Highest view overstates it today.');
     flags.forEach(function (f) { pane.appendChild(el('p', { 'class': 'flag', text: f })); });
 
-    // City rule vs recent
+    // Highest vs recent
     var t = el('table', { 'class': 'compare' });
     var cur = state.view;
-    t.innerHTML = '<thead><tr><th></th><th class="' + (cur === 'rule' ? 'is-current' : '') + '">City rule</th><th class="' +
+    t.innerHTML = '<thead><tr><th></th><th class="' + (cur === 'rule' ? 'is-current' : '') + '">Highest</th><th class="' +
       (cur === 'recent' ? 'is-current' : '') + '">Recent</th></tr></thead>';
     var body = el('tbody');
     function tr(label, a, b) {
@@ -488,7 +488,7 @@
       colorFor: function (i, val) { return val === maxCount ? '#f0a73a' : (i >= 3 ? '#1c5cab' : '#9ec5f4'); }
     }) });
     pane.appendChild(chart);
-    pane.appendChild(el('p', { 'class': 'chart-note', text: 'Orange = the highest count (what the City rule uses). Dark blue = FY25–26 (what the Recent view uses).' }));
+    pane.appendChild(el('p', { 'class': 'chart-note', text: 'Orange = the highest count (what the Highest view uses). Dark blue = FY25–26 (what the Recent view uses).' }));
 
     pane.appendChild(el('h3', { text: 'Crashes per year' }));
     var years = Object.keys(s.crashes_by_year);
@@ -546,7 +546,7 @@
     renderDetails();
   }
 
-  // open a ward or road from the address, e.g. map.html#ward=5 or #road=Flood
+  // open a ward or road from the address, e.g. index.html#ward=5 or #road=Flood
   function fromHash() {
     var h = decodeURIComponent(location.hash.slice(1));
     var m = /^ward=(\d)$/.exec(h);
