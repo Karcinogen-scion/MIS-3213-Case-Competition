@@ -173,17 +173,18 @@ body.map-page {
   min-height: 40px;
 }
 .tabs button[aria-selected="true"] { background: var(--surface-2); color: var(--text); box-shadow: inset 0 -3px 0 var(--accent-fill); }
-.panes { flex: 1; overflow-y: auto; padding: 12px 14px 24px; touch-action: pan-y; overscroll-behavior: contain; }
+.panes { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 14px 24px; touch-action: pan-y; overscroll-behavior: contain; }
 .pane[hidden] { display: none; }
 
 @media (min-width: 900px) {
-  .map-layout { display: grid; grid-template-columns: 400px 1fr; }
+  .map-layout { display: grid; grid-template-columns: 400px 1fr; grid-template-rows: minmax(0, 1fr); } /* sidebar fits the window and scrolls inside */
   #map { position: relative; grid-column: 2; inset: auto; height: 100%; }
   .panel {
     position: relative;
     grid-column: 1;
     grid-row: 1;
     height: 100%;
+    min-height: 0;
     transform: none !important;
     border-radius: 0;
     border-top: 0;
