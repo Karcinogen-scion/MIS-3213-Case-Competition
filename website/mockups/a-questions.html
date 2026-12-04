@@ -46,34 +46,34 @@
       var h = '';
       if (view === 'home') {
         m.draw(M.styles.plain); m.fit();
-        h = '<h1>What would you like to see?</h1><p>Pick a question. The map will change to answer it.</p>' +
-          q('top', 'Which roads need help most?', 'Crowded roads with many crashes') +
-          q('crowd', 'Which roads are most crowded?', 'Traffic compared to what the road can hold') +
-          q('crash', 'Where do the most crashes happen?', 'Crashes from 2016 to 2026') +
-          q('ward', 'What should my ward fix first?', 'Top projects in each City Council ward') +
-          q('search', 'Look up a road', 'Type a street name');
+        h = '<h1>What would you like to see?</h1><p>Pick a ranking. The map changes to show it. Uses each segment\'s highest ACOG count (FY19–FY26).</p>' +
+          q('top', 'Top combined rank', 'V/C rank + collision rank: the City\'s method') +
+          q('crowd', 'Highest V/C ratio', 'Volume ÷ capacity (ACOG LOS E)') +
+          q('crash', 'Most collisions', 'Crash reports, Jan 2016 – Aug 2026') +
+          q('ward', 'Top priority in each ward', 'Combined rank within each City Council ward') +
+          q('search', 'Look up a segment', 'Type a street name');
       } else if (view === 'top') {
         var top = M.byCombined(); m.draw(M.styles.top(10)); m.fit();
-        h = back + '<h2>Which roads need help most?</h2><p><b>' + M.esc(M.parts(top[0]).road) + '</b> is #1. It is crowded <i>and</i> has many crashes. Tap a road to learn more.</p>' +
+        h = back + '<h2>Top combined rank</h2><p>Each segment\'s V/C rank plus its collision rank; the lowest score is #1. <b>' + M.esc(M.parts(top[0]).road) + '</b> is #1. Tap a segment for its numbers.</p>' +
           '<div class="key">' + M.keys.top + '</div>' + list(top, 10, city);
       } else if (view === 'crowd') {
         var full = M.byFull(); m.draw(M.styles.crowd); m.fit();
-        h = back + '<h2>Which roads are most crowded?</h2><p>Darker, thicker roads carry more cars than they were built for.</p>' +
+        h = back + '<h2>Highest V/C ratio</h2><p>Daily volume divided by the ACOG LOS E capacity for the segment\'s lane type. Above 1.00 is over capacity.</p>' +
           '<div class="key">' + M.keys.crowd + '</div>' + list(full, 5);
       } else if (view === 'crash') {
         var cr = M.byCrashes(); m.draw(M.styles.crash); m.fit();
-        h = back + '<h2>Where do the most crashes happen?</h2><p>Darker, thicker roads had more crashes from 2016 to 2026.</p>' +
+        h = back + '<h2>Most collisions</h2><p>Collisions placed on each one-mile segment, Jan 2016 – Aug 2026.</p>' +
           '<div class="key">' + M.keys.crash + '</div>' + list(cr, 5);
       } else if (view === 'ward') {
-        h = back + '<h2>What should my ward fix first?</h2><p>Pick a ward, or tap one on the map.</p><div class="ward-grid">' +
+        h = back + '<h2>Top priority in each ward</h2><p>Combined rank recomputed within each ward. Pick a ward.</p><div class="ward-grid">' +
           [1, 2, 3, 4, 5, 6, 7, 8].map(function (k) { return '<button type="button" data-ward="' + k + '" aria-pressed="' + (k === arg) + '">Ward<b>' + k + '</b></button>'; }).join('') + '</div>';
         if (arg) {
           var w = M.inWard(arg); m.draw(M.styles.ward(arg)); m.setWard(arg); m.fitWard(arg);
-          h += '<p>Ward ' + arg + '\'s top 3 road projects:</p>' + list(w, 3, inW(arg)) + '<p class="small">Roads on a ward\'s edge count for both wards.</p>';
+          h += '<p>Ward ' + arg + '\'s top 3 by combined rank:</p>' + list(w, 3, inW(arg)) + '<p class="small">Segments on a ward boundary count for both wards (≥10% overlap).</p>';
         } else { m.draw(M.styles.plain); m.fit(); }
       } else if (view === 'search') {
         m.draw(M.styles.crowd); m.fit();
-        h = back + '<h2>Look up a road</h2><label class="visually-hidden" for="find">Street name</label>' +
+        h = back + '<h2>Look up a segment</h2><label class="visually-hidden" for="find">Street name</label>' +
           '<input id="find" class="search" type="search" placeholder="Type a street, like Robinson" autocomplete="off"><ul class="cards" id="found"></ul>';
       } else if (view === 'road') {
         m.draw(M.styles.crowd); m.highlight([arg]); m.fit([arg]);

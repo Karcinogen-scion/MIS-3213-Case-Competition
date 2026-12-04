@@ -4,10 +4,10 @@ window.Mock = (function () {
   var D = window.SITE_DATA, SEGS = D.segments;
 
   var CROWD = [
-    { max: 0.5, color: '#6da7ec', w: 4, word: 'Light traffic' },
-    { max: 0.75, color: '#2a78d6', w: 5.5, word: 'Busy' },
-    { max: 1.0, color: '#1c5cab', w: 7, word: 'Nearly full' },
-    { max: Infinity, color: '#0d366b', w: 9, word: 'Over capacity' }
+    { max: 0.5, color: '#6da7ec', w: 4, word: 'Under 0.50 · light' },
+    { max: 0.75, color: '#2a78d6', w: 5.5, word: '0.50–0.75 · moderate' },
+    { max: 1.0, color: '#1c5cab', w: 7, word: '0.75–1.00 · near capacity' },
+    { max: Infinity, color: '#0d366b', w: 9, word: 'Over 1.00 · over capacity' }
   ];
   var CRASH = [
     { max: 50, color: '#ec8a4f', w: 4, word: 'Under 50' },
@@ -29,6 +29,7 @@ window.Mock = (function () {
     var road = s.name.slice(0, i), span = s.name.slice(i + 2).split(' – ');
     return { road: road, span: span.length === 2 ? 'From ' + span[0] + ' to ' + span[1] : s.name.slice(i + 2) };
   }
+  var LANES = { '2': '2-lane', '3': '3-lane', '4U': '4-lane undivided', '4D': '4-lane divided', '5': '5-lane w/ center turn lane', '6U': '6-lane undivided', '6D': '6-lane divided', '1W2': '2-lane one-way', '1W3': '3-lane one-way' };
   function perYear(s) { return Math.round(s.rule.collisions / 10.6); } // Jan 2016 – Aug 2026
 
   // ---------- rankings ----------
@@ -130,8 +131,8 @@ window.Mock = (function () {
   };
   var keys = {
     crowd: CROWD.map(function (b) { return '<span><i style="background:' + b.color + '"></i>' + b.word + '</span>'; }).join(''),
-    crash: CRASH.map(function (b) { return '<span><i style="background:' + b.color + '"></i>' + b.word + '</span>'; }).join(''),
-    top: '<span><i style="background:' + TOP + '"></i>#1</span><span><i style="background:' + NEXT + '"></i>Next in line</span><span><i style="background:' + FADED + '"></i>Other roads</span>'
+    crash: CRASH.map(function (b) { return '<span><i style="background:' + b.color + '"></i>' + b.word + '</span>'; }).join('') + '<span class="small">collisions per segment</span>',
+    top: '<span><i style="background:' + TOP + '"></i>#1 combined</span><span><i style="background:' + NEXT + '"></i>Top 10</span><span><i style="background:' + FADED + '"></i>Other roads</span>'
   };
 
   // ---------- road card ----------
@@ -139,10 +140,17 @@ window.Mock = (function () {
     opts = opts || {};
     var p = parts(s), c = crowd(s);
     var facts = '';
-    if (c) facts += '<span class="fact"><i style="background:' + c.color + '"></i>' + c.word + '</span>';
-    facts += '<span class="fact"><i style="background:' + crash(s).color + '"></i>' + fmt(s.rule.collisions) + ' crashes</span>';
-    var more = c ? 'Up to ' + fmt(s.rule.volume) + ' cars a day on a road built for about ' + fmt(s.capacity) + ' (' + Math.round(100 * s.rule.vc) + '% full). ' : 'This road has no traffic count. ';
-    more += 'About ' + perYear(s) + ' crashes a year since 2016. ' + (s.rule.comb_rank ? 'Ranked #' + s.rule.comb_rank + ' of ' + byCombined().length + ' across Norman.' : '');
+    var r = s.rule;
+    facts += '<span class="fact"><i style="background:' + (c ? c.color : FADED) + '"></i>V/C ' + (c ? r.vc.toFixed(2) : '—') + '</span>';
+    facts += '<span class="fact"><i style="background:' + crash(s).color + '"></i>' + fmt(r.collisions) + ' collisions</span>';
+    if (opts.top && rank !== r.comb_rank && r.comb_rank) facts += '<span class="fact">Citywide #' + r.comb_rank + '</span>';
+    var yr = D.summary.count_years.filter(function (y) { return s.counts[y] === r.volume; })[0];
+    var more = c ? 'Volume ' + fmt(r.volume) + ' vpd (' + yr + ') ÷ capacity ' + fmt(s.capacity) + ' vpd (' + LANES[s.lanes] + ', ACOG LOS E) = V/C ' + r.vc.toFixed(3) + '. '
+                 : 'No ACOG count on this segment, so no V/C. ';
+    more += fmt(r.collisions) + ' collisions, Jan 2016 – Aug 2026. ' +
+      (r.comb_rank ? 'V/C rank #' + r.vc_rank + ' + collision rank #' + r.coll_rank + ' = score ' + r.score + ' → combined rank #' + r.comb_rank + ' of ' + byCombined().length + '.'
+                   : 'Not in the combined ranking (no V/C).') +
+      ' ' + (s.wards.length > 1 ? 'Wards ' : 'Ward ') + s.wards.join(', ') + '.';
     return '<li><button type="button" class="card" data-id="' + s.id + '" aria-pressed="false">' +
       '<span class="badge' + (rank === 1 && opts.top ? ' first' : '') + '">' + (rank || '') + '</span>' +
       '<span><b class="road">' + esc(p.road) + '</b><span class="span">' + esc(p.span) + '</span>' +

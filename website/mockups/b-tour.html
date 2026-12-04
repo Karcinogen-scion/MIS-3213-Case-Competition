@@ -52,7 +52,7 @@
       { title: 'Some roads have many crashes', go: function () { m.draw(M.styles.crash); m.fit(); },
         body: function () { return '<p>Darker, thicker roads had more crashes from 2016 to 2026. ' + road(cr[0]) + ' had the most.</p><div class="key">' + M.keys.crash + '</div>' + list(cr, 3); } },
       { title: 'Put together: the roads that need help most', go: function () { m.draw(M.styles.top(5)); m.fit(); },
-        body: function () { return '<p>We ranked every road on both crowding and crashes. These five came out on top. ' + road(top[0]) + ' is #1.</p><div class="key">' + M.keys.top + '</div>' + list(top, 5, city); } },
+        body: function () { return '<p>We ranked every road on both crowding and crashes. These five came out on top. ' + road(top[0]) + ' is #1.</p><div class="key">' + M.keys.top.replace('Top 10', 'Top 5') + '</div>' + list(top, 5, city); } },
       { title: 'Every ward gets its own #1', go: function () {
           if (ward) { m.draw(M.styles.ward(ward)); m.setWard(ward); m.fitWard(ward); } else { m.draw(M.styles.plain); m.setWard(null); m.fit(); } },
         body: function () { return '<p>So that every part of Norman gets a project, we also ranked roads inside each ward. Pick a ward:</p><div class="ward-grid">' +

@@ -53,7 +53,7 @@
           '<div class="switch" role="group" aria-label="Color the roads by">' +
             [['top', 'Top priorities'], ['crowd', 'Crowding'], ['crash', 'Crashes']].map(function (o) {
               return '<button type="button" data-color="' + o[0] + '" aria-pressed="' + (state.color === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>' +
-          '<div class="key">' + M.keys[state.color] + '</div>' +
+          '<div class="key">' + M.keys[state.color].replace('Top 10', 'Top 5') + '</div>' +
           (state.color === 'top' ? '<p>The 5 road projects that need help most, citywide:</p>' + list(top, 5, city)
            : state.color === 'crowd' ? '<p>The most crowded roads:</p>' + list(M.byFull(), 5)
            : '<p>The roads with the most crashes since 2016:</p>' + list(M.byCrashes(), 5));
@@ -62,7 +62,7 @@
         m.draw(M.styles.ward(state.ward)); m.fitWard(state.ward);
         h = '<button type="button" class="back-btn" id="all">‹ All of Norman</button>' +
           '<h1>Ward ' + state.ward + '</h1><p>Its #1 road project is <b>' + M.esc(M.parts(w[0]).road) + '</b>. Tap a road to see it on the map.</p>' +
-          '<div class="key">' + M.keys.top.replace('Next in line', '#2 and #3').replace('Other roads', 'Other roads in this ward') + '</div>' +
+          '<div class="key">' + M.keys.top.replace('#1 combined', '#1 in ward').replace('Top 10', '#2 and #3').replace('Other roads', 'Other roads in this ward') + '</div>' +
           list(w, state.n, inW(state.ward)) +
           (w.length > state.n ? '<button type="button" class="ghost-btn show-more" id="more">Show all ' + w.length + ' roads in Ward ' + state.ward + '</button>' : '') +
           '<p class="small" style="margin-top:14px">Roads on a ward\'s edge count for both wards. Pick another ward:</p>' + wardButtons();
