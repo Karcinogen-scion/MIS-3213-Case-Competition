@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mockup B · Guided tour</title>
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="mock.css">
+  <style>
+    .steps { display: flex; gap: 6px; margin: 0 0 16px; }
+    .steps span { flex: 1; height: 6px; border-radius: 3px; background: var(--surface-2); }
+    .steps span.done { background: var(--accent-fill); }
+    .step-label { font-size: 14px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; margin: 0 0 6px; }
+    .nav { display: flex; gap: 10px; margin-top: 18px; }
+    .nav .primary-btn { flex: 1; }
+    @media (max-width: 760px) {
+      .nav { position: sticky; bottom: 0; background: var(--surface); padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); margin: 8px 0 0; border-top: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body class="mock">
+  <header class="mock-header">
+    <span class="brand">Norman Road <span>Priorities</span></span>
+    <a class="about" href="../overview.html">About this project</a>
+  </header>
+  <main class="layout">
+    <section class="panel" id="panel" aria-live="polite"></section>
+    <div id="map" aria-label="Map of Norman's main roads"></div>
+  </main>
+
+  <script src="../vendor/leaflet/leaflet.js"></script>
+  <script src="../data/site-data.js"></script>
+  <script src="mock.js"></script>
+  <script>
+  (function () {
+    var M = Mock, panel = document.getElementById('panel'), step = 0, ward = null;
+    var m = M.makeMap('map', { wardPins: true, wardClick: function (k) { if (step === 4) { ward = k; render(); } } });
+    var full = M.byFull(), cr = M.byCrashes(), top = M.byCombined();
+    function list(segs, n, rank) { return '<ul class="cards">' + segs.slice(0, n).map(function (s, i) { return M.card(s, rank ? rank(s) : i + 1, { top: !!rank }); }).join('') + '</ul>'; }
+    function city(s) { return s.rule.comb_rank; }
+    function inW(k) { return function (s) { return M.wardRank(s, k); }; }
+    function road(s) { return '<b>' + M.esc(M.parts(s).road) + '</b>'; }
+
+    var STEPS = [
+      { title: 'These are Norman\'s main roads', go: function () { m.draw(M.styles.plain); m.fit(); },
+        body: function () { return '<p>We split Norman\'s main roads into <b>' + M.D.summary.segments + ' one-mile pieces</b> and looked at two things for each one:</p>' +
+          '<p><b>1.</b> How crowded it is.<br><b>2.</b> How many crashes happen on it.</p><p>The dotted lines are the 8 City Council wards.</p>'; } },
+      { title: 'Some roads are too crowded', go: function () { m.draw(M.styles.crowd); m.fit(); },
+        body: function () { return '<p>Darker, thicker roads carry more cars than they were built for. ' + road(full[0]) + ' is the most crowded.</p><div class="key">' + M.keys.crowd + '</div>' + list(full, 3); } },
+      { title: 'Some roads have many crashes', go: function () { m.draw(M.styles.crash); m.fit(); },
+        body: function () { return '<p>Darker, thicker roads had more crashes from 2016 to 2026. ' + road(cr[0]) + ' had the most.</p><div class="key">' + M.keys.crash + '</div>' + list(cr, 3); } },
+      { title: 'Put together: the roads that need help most', go: function () { m.draw(M.styles.top(5)); m.fit(); },
+        body: function () { return '<p>We ranked every road on both crowding and crashes. These five came out on top. ' + road(top[0]) + ' is #1.</p><div class="key">' + M.keys.top + '</div>' + list(top, 5, city); } },
+      { title: 'Every ward gets its own #1', go: function () {
+          if (ward) { m.draw(M.styles.ward(ward)); m.setWard(ward); m.fitWard(ward); } else { m.draw(M.styles.plain); m.setWard(null); m.fit(); } },
+        body: function () { return '<p>So that every part of Norman gets a project, we also ranked roads inside each ward. Pick a ward:</p><div class="ward-grid">' +
+          [1, 2, 3, 4, 5, 6, 7, 8].map(function (k) { return '<button type="button" data-ward="' + k + '" aria-pressed="' + (k === ward) + '">Ward<b>' + k + '</b></button>'; }).join('') + '</div>' +
+          (ward ? '<p>Ward ' + ward + '\'s top 3 road projects:</p>' + list(M.inWard(ward), 3, inW(ward)) : ''); } }
+    ];
+
+    function render() {
+      var S = STEPS[step];
+      m.highlight([]); if (step !== 4) m.setWard(null);
+      S.go();
+      document.getElementById('map').classList.toggle('no-pins', step !== 4);
+      var last = step === STEPS.length - 1;
+      panel.innerHTML = '<div class="steps" aria-hidden="true">' + STEPS.map(function (_, i) { return '<span class="' + (i <= step ? 'done' : '') + '"></span>'; }).join('') + '</div>' +
+        '<p class="step-label">Step ' + (step + 1) + ' of ' + STEPS.length + '</p><h1>' + S.title + '</h1>' + S.body() +
+        '<div class="nav">' + (step ? '<button type="button" class="ghost-btn" id="prev">Back</button>' : '') +
+        (last ? '<a class="primary-btn" href="../index.html" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center">Explore the full map</a>'
+              : '<button type="button" class="primary-btn" id="next">' + (step ? 'Next' : 'Start the tour') + ' ›</button>') + '</div>';
+      M.wire(panel, m);
+      panel.querySelectorAll('[data-ward]').forEach(function (b) { b.onclick = function () { ward = +b.dataset.ward; render(); }; });
+      var n = document.getElementById('next'), p = document.getElementById('prev');
+      if (n) n.onclick = function () { step++; render(); panel.scrollTop = 0; if (window.innerWidth <= 760) window.scrollTo({ top: 0, behavior: 'smooth' }); };
+      if (p) p.onclick = function () { step--; render(); panel.scrollTop = 0; if (window.innerWidth <= 760) window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    }
+    render();
+  })();
+  </script>
+</body>
+</html>
