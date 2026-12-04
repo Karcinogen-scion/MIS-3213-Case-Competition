@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Advanced Map · Norman Road Priorities</title>
+  <meta name="description" content="Explore Norman's road segments by congestion, collisions and ward priority, using each road's highest count or recent counts.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/map.css">
+</head>
+<body class="map-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">Norman Road <span>Priorities</span></a>
+    <nav class="site-nav" aria-label="Pages">
+      <a href="index.html">Map</a>
+      <a href="overview.html">Overview</a>
+    </nav>
+  </header>
+
+  <div class="toolbar" role="toolbar" aria-label="Map controls">
+    <div class="segmented" role="group" aria-label="Which traffic counts to use">
+      <button type="button" data-view="rule" aria-pressed="true">Highest <small>any year</small></button>
+      <button type="button" data-view="recent" aria-pressed="false">Recent <small>FY25–26</small></button>
+    </div>
+    <div class="segmented segmented--small" role="group" aria-label="Color roads by">
+      <button type="button" data-color="vc" aria-pressed="true">Congestion</button>
+      <button type="button" data-color="coll" aria-pressed="false">Crashes</button>
+      <button type="button" data-color="priority" aria-pressed="false">Ward priority</button>
+    </div>
+    <div class="toggles">
+      <button type="button" class="chip" data-toggle="heat" aria-pressed="false">Crash heat map</button>
+      <button type="button" class="chip" data-toggle="wards" aria-pressed="true">Ward lines</button>
+      <button type="button" class="chip" data-toggle="satellite" aria-pressed="false">Satellite</button>
+    </div>
+  </div>
+
+  <main class="map-layout">
+    <div id="map" role="application" aria-label="Map of Norman road segments"></div>
+
+    <section class="legend" id="legend" aria-label="Legend"></section>
+
+    <aside class="panel" id="panel" data-state="peek" aria-label="Lists and details">
+      <button type="button" class="panel-handle" id="panel-handle" aria-label="Expand or collapse the panel">
+        <span aria-hidden="true"></span>
+      </button>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tab-wards" aria-controls="pane-wards" aria-selected="true">Wards</button>
+        <button type="button" role="tab" id="tab-top" aria-controls="pane-top" aria-selected="false">Top 20</button>
+        <button type="button" role="tab" id="tab-search" aria-controls="pane-search" aria-selected="false">Search</button>
+        <button type="button" role="tab" id="tab-details" aria-controls="pane-details" aria-selected="false">Details</button>
+      </div>
+      <div class="panes">
+        <section class="pane" id="pane-wards" role="tabpanel" aria-labelledby="tab-wards"></section>
+        <section class="pane" id="pane-top" role="tabpanel" aria-labelledby="tab-top" hidden></section>
+        <section class="pane" id="pane-search" role="tabpanel" aria-labelledby="tab-search" hidden>
+          <label class="search-label" for="search-input">Find a road</label>
+          <input id="search-input" type="search" placeholder="e.g. Robinson, Flood, 12th Ave" autocomplete="off">
+          <ul class="list" id="search-results"></ul>
+        </section>
+        <section class="pane" id="pane-details" role="tabpanel" aria-labelledby="tab-details" hidden></section>
+      </div>
+    </aside>
+  </main>
+
+  <noscript><p class="noscript">This map needs JavaScript turned on.</p></noscript>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/leaflet-heat/leaflet-heat.js"></script>
+  <script src="data/site-data.js"></script>
+  <script src="assets/map.js"></script>
+</body>
+</html>

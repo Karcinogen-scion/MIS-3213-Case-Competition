@@ -546,7 +546,7 @@
     renderDetails();
   }
 
-  // open a ward or road from the address, e.g. index.html#ward=5 or #road=Flood
+  // open a ward or road from the address, e.g. advanced.html#ward=5 or #road=Flood
   function fromHash() {
     var h = decodeURIComponent(location.hash.slice(1));
     var m = /^ward=(\d)$/.exec(h);

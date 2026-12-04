@@ -1,5 +1,5 @@
-/* Shared helpers for the simplified map mockups: map setup, plain-language labels, road cards. */
-window.Mock = (function () {
+/* Helpers for the home map (index.html): map setup, color bands, rankings and segment cards. */
+window.SimpleMap = (function () {
   'use strict';
   var D = window.SITE_DATA, SEGS = D.segments;
 

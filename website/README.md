@@ -4,8 +4,9 @@ Two pages, plain files, no build step:
 
 | File | What it is |
 |---|---|
+| `index.html` | **Map (home page)**: pick a question (top combined rank, highest V/C, most collisions, each ward's #1, look up a segment) and the map answers it |
 | `overview.html` | Overview: key numbers, each person's finding (Q1–Q5), each ward's #1 priority, and the Highest vs. recent-data comparison |
-| `index.html` | Interactive map (the home page): congestion, crashes or ward priority; Highest or Recent counts; ward picker, road search, top-20 lists, year-by-year details |
+| `advanced.html` | Advanced map, linked from the home page and overview: congestion, crashes or ward priority; Highest or Recent counts; crash heat map, satellite, ward picker, road search, top-20 lists, year-by-year details |
 
 ## Hosting
 
@@ -13,7 +14,7 @@ Upload the whole `website/` folder to any web server and open `index.html` (the 
 The light-gray and satellite backgrounds load from Esri (no API key needed), so viewers need an internet connection.
 The pages also work opened straight from disk (double-click `index.html`).
 
-Links can open the map at a spot: `index.html#ward=5` (a ward), `index.html#seg=12` (one segment), `index.html#road=Flood` (a search).
+Links can open either map at a spot: `index.html#ward=5` (a ward), `index.html#seg=12` (one segment), `index.html#road=Flood` (a search); the same work on `advanced.html`. The home map also takes `#top`, `#crowd`, `#crash`, `#ward` and `#search`, and the phone's Back button steps back through its screens.
 
 ## QR code on the title slide
 
