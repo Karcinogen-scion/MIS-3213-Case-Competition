@@ -4,7 +4,7 @@ Two pages, plain files, no build step:
 
 | File | What it is |
 |---|---|
-| `index.html` | **Map (home page)**: pick a question (top combined rank, highest V/C, most collisions, each ward's #1, look up a segment) and the map answers it |
+| `index.html` | **Map (home page)**: pick a question (top combined rank, highest V/C, most collisions, each ward's #1, look up a segment) and the map answers it. A **Data** switch picks Highest or Recent counts; on phones the options sit in a drawer over the map |
 | `overview.html` | Overview: key numbers, each person's finding (Q1–Q5), each ward's #1 priority, and the Highest vs. recent-data comparison |
 | `advanced.html` | Advanced map, linked from the home page and overview: congestion, crashes or ward priority; Highest or Recent counts; crash heat map, satellite, ward picker, road search, top-20 lists, year-by-year details |
 
@@ -40,7 +40,7 @@ python3 website/tools/build_data.py
 Needs Python with pandas, geopandas, openpyxl, matplotlib and seaborn. The overview page computes its numbers from this file, so
 it updates on its own.
 
-The **Recent** view uses the FY25 and FY26 counts and the crashes since July 1, 2024, ranked with the group's own ranking function.
+Both maps share the Highest/Recent choice (saved in the browser), so switching on one carries over to the other. The **Recent** view uses the FY25 and FY26 counts and the crashes since July 1, 2024, ranked with the group's own ranking function.
 Roads with no count in those two years are shown dashed and are not ranked in that view.
 
 ## Credits

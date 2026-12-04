@@ -521,7 +521,10 @@
     });
   }
   document.querySelectorAll('[data-view]').forEach(function (b) {
-    b.addEventListener('click', function () { state.view = b.getAttribute('data-view'); pressGroup('data-view', state.view); refresh(); });
+    b.addEventListener('click', function () {
+      state.view = b.getAttribute('data-view'); pressGroup('data-view', state.view); refresh();
+      try { localStorage.setItem('nrp.view', state.view); } catch (e) { /* not saved */ }
+    });
   });
   document.querySelectorAll('[data-color]').forEach(function (b) {
     b.addEventListener('click', function () { state.color = b.getAttribute('data-color'); pressGroup('data-color', state.color); refresh(); });
@@ -557,6 +560,8 @@
     if (m) { showTab('search'); searchInput.value = m[1]; renderSearch(); setSheet('half'); }
   }
 
+  // start on the Highest/Recent choice made on either map
+  try { if (localStorage.getItem('nrp.view') === 'recent') { state.view = 'recent'; pressGroup('data-view', 'recent'); } } catch (e) { /* storage blocked */ }
   fitHome();
   refresh();
   fromHash();

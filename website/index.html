@@ -18,9 +18,19 @@
       <a href="overview.html">Overview</a>
     </nav>
   </header>
+  <div class="view-bar" role="group" aria-label="Which traffic counts to use">
+    <span class="label">Data:</span>
+    <div class="segmented">
+      <button type="button" data-view="rule" aria-pressed="true">Highest <small>any year</small></button>
+      <button type="button" data-view="recent" aria-pressed="false">Recent <small>FY25–26</small></button>
+    </div>
+  </div>
   <main class="layout">
-    <section class="panel" id="panel" aria-live="polite"></section>
     <div id="map" aria-label="Map of Norman's road segments"></div>
+    <section class="panel" id="panel" data-state="half" aria-label="Options and results">
+      <button type="button" class="panel-handle" id="panel-handle" aria-label="Drag or tap to resize this panel"><span aria-hidden="true"></span></button>
+      <div class="panel-body" id="panel-body" aria-live="polite"></div>
+    </section>
   </main>
 
   <noscript><p style="padding:16px">This map needs JavaScript turned on.</p></noscript>
